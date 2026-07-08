@@ -2,7 +2,8 @@ import Crosshair from "./Crosshair";
 
 const NAV = [
   { label: "Layer", href: "#layer" },
-  { label: "Capabilities", href: "#capabilities" },
+  { label: "Areca 360", href: "#areca360" },
+  { label: "CreditSense", href: "#creditsense" },
   { label: "Proof", href: "#proof" },
   { label: "Platform", href: "#platform" },
 ];
@@ -33,19 +34,6 @@ export default function TopBar() {
           ))}
         </nav>
 
-        <a
-          href="https://360.arecasteel.com"
-          target="_blank"
-          rel="noreferrer"
-          className="group inline-flex items-center gap-2 border border-ink bg-ink px-3 py-1.5 font-mono text-[0.6875rem] uppercase tracking-micro text-paper transition-colors hover:bg-indigo hover:border-indigo"
-        >
-          <span className="hidden sm:inline">See it live</span>
-          <span className="sm:hidden">Live</span>
-          <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">
-            →
-          </span>
-          <span className="hidden text-paper/70 lg:inline">360.arecasteel.com</span>
-        </a>
       </div>
     </header>
   );

@@ -8,7 +8,7 @@ export default function LiveSystem() {
     <section className="border-t border-navy bg-navy text-paper">
       <div className="shell py-16 md:py-24">
         <Reveal>
-          <SectionLabel index="03" tone="light">
+          <SectionLabel index="05" tone="light">
             The live system
           </SectionLabel>
         </Reveal>

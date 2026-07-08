@@ -13,7 +13,7 @@ const NODES = [
   {
     kicker: "Underwrite",
     title: "CreditSense",
-    body: "Reads the counterparties flowing through the business and underwrites the credit they ask for.",
+    body: "Part of Areca 360, engineered as its own system — it reads the counterparties flowing through the business and underwrites the credit they ask for.",
     tag: "Credit · integrating",
     tone: "ember" as const,
   },
@@ -26,10 +26,10 @@ const NODES = [
   },
 ];
 
-const MODEL = [
-  { k: "Credit report", v: "₹199–499" },
-  { k: "Gross margin", v: "80–95%" },
-  { k: "Beachhead", v: "Steel & metals B2B" },
+const BUILT = [
+  { k: "Engineered with", v: "Claude Code" },
+  { k: "Models in production", v: "Haiku 4.5 · Sonnet 4.6" },
+  { k: "Agent surface", v: "MCP · OAuth · RLS" },
 ];
 
 function toneClasses(tone: "ink" | "ember" | "indigo") {
@@ -43,7 +43,7 @@ export default function Platform() {
     <section id="platform" className="scroll-mt-14 border-t border-hairline">
       <div className="shell py-16 md:py-24">
         <Reveal>
-          <SectionLabel index="04">The platform</SectionLabel>
+          <SectionLabel index="06">The platform</SectionLabel>
         </Reveal>
         <Reveal delay={0.05}>
           <h2 className="mt-5 max-w-4xl font-display text-4xl font-bold uppercase leading-[0.9] tracking-tight text-ink md:text-6xl">
@@ -88,17 +88,17 @@ export default function Platform() {
           ))}
         </div>
 
-        {/* Business-model panel. */}
+        {/* How-it's-built panel. */}
         <Reveal delay={0.1}>
           <div className="mt-12 border border-navy bg-navy text-paper">
             <div className="flex items-center gap-2 border-b border-white/10 px-5 py-3">
               <Crosshair size={10} className="text-ember" />
               <p className="font-mono text-[0.625rem] uppercase tracking-micro text-white/60">
-                Business model
+                How it&apos;s built
               </p>
             </div>
             <dl className="grid grid-cols-1 sm:grid-cols-3">
-              {MODEL.map((m, i) => (
+              {BUILT.map((m, i) => (
                 <div
                   key={m.k}
                   className={`px-5 py-5 ${

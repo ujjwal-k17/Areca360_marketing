@@ -37,17 +37,6 @@ export default function Footer() {
             ))}
           </div>
 
-          <a
-            href="https://360.arecasteel.com"
-            target="_blank"
-            rel="noreferrer"
-            className="group inline-flex items-center gap-2 self-start font-mono text-[0.6875rem] uppercase tracking-micro text-ink transition-colors hover:text-indigo md:self-auto"
-          >
-            360.arecasteel.com
-            <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">
-              →
-            </span>
-          </a>
         </div>
 
         <p className="mt-6 font-mono text-[0.5625rem] leading-relaxed tracking-wide text-steel">

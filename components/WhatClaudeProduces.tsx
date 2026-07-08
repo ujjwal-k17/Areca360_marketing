@@ -10,11 +10,14 @@ const INVOICE_ROWS = [
   { item: "MS Plate 10mm", qty: "3.25", rate: "58,900", value: "1,91,425", flag: false },
 ];
 
-const PILLARS = [
+const PILLARS: { label: string; pct: number | null }[] = [
   { label: "Compliance", pct: 78 },
   { label: "Financials", pct: 71 },
   { label: "Legal", pct: 85 },
-  { label: "Payment", pct: 64 },
+  { label: "Promoter", pct: 74 },
+  { label: "Reputation", pct: 80 },
+  { label: "Stability", pct: 69 },
+  { label: "Payment", pct: null },
 ];
 
 function ArtifactShell({
@@ -115,42 +118,51 @@ function CreditVerdict() {
           </span>
         </div>
         <div className="min-w-0">
-          <div className="flex items-baseline gap-1.5">
+          <p className="font-body text-sm font-semibold leading-snug text-ink">
+            Extend credit — with conditions
+          </p>
+          <div className="mt-1.5 flex items-center gap-2">
             <span className="microlabel">Suggested limit</span>
+            <span className="flex items-center gap-1 font-mono text-sm text-ink">
+              ₹ <Redaction width="4rem" label="limit masked" />
+            </span>
           </div>
-          <div className="mt-1 flex items-center gap-1.5 font-mono text-lg text-ink">
-            ₹ <Redaction width="4.5rem" label="limit masked" />
-          </div>
-          <div className="mt-2 flex items-center gap-2">
+          <div className="mt-1.5 flex items-center gap-2">
             <span className="microlabel">Confidence</span>
             <span className="font-mono text-sm tabular-nums text-ink">82%</span>
           </div>
         </div>
       </div>
 
-      <div className="mt-5 space-y-2.5">
+      <div className="mt-5 space-y-2">
         {PILLARS.map((p) => (
           <div key={p.label} className="flex items-center gap-3">
             <span className="w-20 shrink-0 font-mono text-[0.625rem] uppercase tracking-micro text-steel">
               {p.label}
             </span>
             <span className="relative h-1.5 flex-1 overflow-hidden rounded-full bg-hairline/60">
-              <span
-                className="absolute inset-y-0 left-0 rounded-full bg-navy"
-                style={{ width: `${p.pct}%` }}
-              />
+              {p.pct !== null && (
+                <span
+                  className="absolute inset-y-0 left-0 rounded-full bg-navy"
+                  style={{ width: `${p.pct}%` }}
+                />
+              )}
             </span>
             <span className="w-8 shrink-0 text-right font-mono text-[0.6875rem] tabular-nums text-ink/70">
-              {p.pct}
+              {p.pct !== null ? p.pct : "n/a"}
             </span>
           </div>
         ))}
       </div>
+      <p className="mt-2 font-mono text-[0.5625rem] leading-relaxed tracking-wide text-steel">
+        Payment pillar gated — no verified payment evidence yet, so it stays out
+        of the score.
+      </p>
 
       <div className="mt-4 border-t border-hairline pt-3">
         <p className="font-mono text-[0.625rem] leading-relaxed text-steel">
-          Score is a deterministic rubric. Claude does the reading, not the
-          number.
+          Seven-pillar deterministic rubric · hard-stop overrides ·
+          confidence-gated. Claude does the reading, not the number.
         </p>
       </div>
       <div className="mt-auto pt-3">
@@ -211,7 +223,7 @@ export default function WhatClaudeProduces() {
     <section id="proof" className="scroll-mt-14 border-t border-hairline bg-paper">
       <div className="shell py-16 md:py-24">
         <Reveal>
-          <SectionLabel index="02">What Claude produces</SectionLabel>
+          <SectionLabel index="04">What Claude produces</SectionLabel>
         </Reveal>
         <Reveal delay={0.05}>
           <h2 className="mt-5 max-w-3xl font-display text-4xl font-bold uppercase leading-[0.9] tracking-tight text-ink md:text-6xl">

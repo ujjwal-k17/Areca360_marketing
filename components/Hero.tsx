@@ -57,18 +57,8 @@ export default function Hero() {
           <Reveal delay={0.15}>
             <div className="flex flex-wrap items-center gap-3 lg:justify-end">
               <a
-                href="https://360.arecasteel.com"
-                target="_blank"
-                rel="noreferrer"
-                className="group inline-flex items-center gap-2 border border-ink bg-ink px-4 py-2.5 font-mono text-xs uppercase tracking-micro text-paper transition-colors hover:border-indigo hover:bg-indigo"
-              >
-                See it live
-                <span aria-hidden="true" className="transition-transform group-hover:translate-x-0.5">→</span>
-                <span className="text-paper/70">360.arecasteel.com</span>
-              </a>
-              <a
                 href="#layer"
-                className="inline-flex items-center gap-2 border border-hairline px-4 py-2.5 font-mono text-xs uppercase tracking-micro text-ink transition-colors hover:border-ink"
+                className="inline-flex items-center gap-2 border border-ink bg-ink px-4 py-2.5 font-mono text-xs uppercase tracking-micro text-paper transition-colors hover:border-indigo hover:bg-indigo"
               >
                 The Claude layer
                 <span aria-hidden="true">↓</span>

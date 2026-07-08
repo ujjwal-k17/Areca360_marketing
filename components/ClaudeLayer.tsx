@@ -33,19 +33,24 @@ const DOC_BRAIN: Capability[] = [
 
 const CREDIT_BRAIN: Capability[] = [
   {
-    title: "Adverse media & sanctions reading",
-    body: "Claude reads news, UN / OFAC lists and reputation signals — the qualitative work a credit analyst does by hand.",
-    tag: "Read",
+    title: "Seven-pillar deterministic score",
+    body: "Compliance, financials, legal, promoter, reputation, stability, payment behaviour — a fixed, published rubric where every verdict is traceable to its inputs. Never a black box.",
+    tag: "7 pillars",
   },
   {
-    title: "Entity resolution & synthesis",
-    body: "One entity is resolved across 25+ sources into a single sourced file, so the picture is whole, not scattered.",
-    tag: "25+ sources",
+    title: "Hard-stop overrides",
+    body: "Cancelled GST, admitted insolvency, a sanctions hit — fatal signals force a decline outright. A deal-breaker can never be averaged out by an otherwise-healthy score.",
+    tag: "Fail-safe",
   },
   {
-    title: "Honest-mode verdict",
-    body: "Confidence-gated output. The score is a transparent deterministic rubric — Claude does the reading, not the number.",
-    tag: "Confidence-gated",
+    title: "Confidence-gated honesty",
+    body: "Missing data is labelled “Not available”, never estimated to look complete. Confidence ships beside the grade — below threshold, the engine withholds a verdict rather than guess.",
+    tag: "Honest mode",
+  },
+  {
+    title: "Entity-aware & tunable",
+    body: "A company, LLP, partnership or proprietorship is judged on the rubric that applies to it — and every weight, grade band and limit factor is per-tenant credit policy.",
+    tag: "Per-tenant",
   },
 ];
 
@@ -169,7 +174,7 @@ export default function ClaudeLayer() {
               status="Integrating"
               statusTone="ember"
               caps={CREDIT_BRAIN}
-              columns="sm:grid-cols-1"
+              columns="sm:grid-cols-2"
             />
           </Reveal>
         </div>
@@ -178,10 +183,15 @@ export default function ClaudeLayer() {
           <p className="mt-8 flex items-start gap-2 font-mono text-[0.6875rem] leading-relaxed tracking-wide text-steel">
             <Crosshair size={10} className="mt-0.5 shrink-0 text-ember" />
             <span>
-              CreditSense ↔ Areca 360 credit-brain integration is{" "}
-              <span className="text-ember">in progress</span>, not yet live. The
-              credit score is deterministic by design — Claude powers the reading
-              (adverse media, entity resolution), not the number.
+              CreditSense is part of Areca 360, engineered separately — the
+              credit-brain integration is{" "}
+              <span className="text-ember">in progress</span>, not yet live.
+              Claude powers the reading, not the number — the full engine is
+              detailed in{" "}
+              <a href="#creditsense" className="text-ink underline decoration-hairline underline-offset-2 transition-colors hover:text-indigo">
+                Inside CreditSense
+              </a>
+              .
             </span>
           </p>
         </Reveal>
