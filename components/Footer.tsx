@@ -4,7 +4,6 @@ import Crosshair from "./Crosshair";
 const CREDITS = [
   "Ujjwal Kejriwal",
   "Areca Steel",
-  "Onevia",
   "CreditSense",
 ];
 
@@ -26,7 +25,6 @@ export default function Footer() {
 
         <div className="mt-10 flex flex-col gap-6 border-t border-hairline pt-6 md:flex-row md:items-center md:justify-between">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-            <span className="microlabel text-ink">Applicant</span>
             {CREDITS.map((c) => (
               <span key={c} className="flex items-center gap-3">
                 <span className="font-mono text-[0.6875rem] tracking-wide text-steel">

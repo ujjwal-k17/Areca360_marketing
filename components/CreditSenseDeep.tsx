@@ -71,22 +71,44 @@ export default function CreditSenseDeep() {
               <div className="mt-5 space-y-5">
                 <div>
                   <h4 className="font-body text-base font-semibold text-ink">
-                    Adverse media &amp; sanctions
+                    Courts &amp; insolvency — IBBI · NCLT
                   </h4>
                   <p className="mt-1.5 font-body text-sm leading-relaxed text-ink/70">
-                    News, UN / OFAC sanctions lists and reputation signals —
-                    the qualitative desk-work a credit analyst does by hand,
-                    done at machine scale.
+                    Search results from the IBBI and NCLT sites, read to answer
+                    one question: is there a CIRP admission order or an IBC §9
+                    petition against this exact company — not a namesake?
                   </p>
                 </div>
                 <div>
                   <h4 className="font-body text-base font-semibold text-ink">
-                    Entity resolution across 25+ sources
+                    Adverse media — news search
                   </h4>
                   <p className="mt-1.5 font-body text-sm leading-relaxed text-ink/70">
-                    One counterparty resolved into a single, fully-sourced
-                    file — every claim traceable to where it was read, so the
-                    picture is whole, not scattered.
+                    News hits on the company — fraud, default, insolvency,
+                    raids, cheque bounce. Claude counts only actual reporting
+                    of wrongdoing, discarding namesakes, the company&apos;s own
+                    marketing and boilerplate mentions. Promoter-level press is
+                    next in the pipeline.
+                  </p>
+                </div>
+                <div>
+                  <h4 className="font-body text-base font-semibold text-ink">
+                    Reputation — Google review texts
+                  </h4>
+                  <p className="mt-1.5 font-body text-sm leading-relaxed text-ink/70">
+                    Actual review texts, read for payment-complaint themes —
+                    distinct reviews saying the business doesn&apos;t pay, or
+                    delays, its vendors, suppliers or staff.
+                  </p>
+                </div>
+                <div>
+                  <h4 className="font-body text-base font-semibold text-ink">
+                    Rating agencies — CRISIL · ICRA · CARE · India Ratings
+                  </h4>
+                  <p className="mt-1.5 font-body text-sm leading-relaxed text-ink/70">
+                    Agency pages, read for the counterparty&apos;s current
+                    credit rating and the &ldquo;Issuer Not Cooperating&rdquo;
+                    flag.
                   </p>
                 </div>
                 <div>
@@ -94,9 +116,11 @@ export default function CreditSenseDeep() {
                     Never the number
                   </h4>
                   <p className="mt-1.5 font-body text-sm leading-relaxed text-ink/70">
-                    Claude&apos;s reading feeds the engine as evidence. The
-                    score itself is deterministic — Claude does not generate
-                    it, so every verdict is explainable and defensible.
+                    Structured feeds stay deterministic: GSTN and MCA data
+                    arrive over APIs, and UN / OFAC sanctions screening is
+                    conservative list-matching — no LLM anywhere near it.
+                    Claude&apos;s reading enters the engine as sourced
+                    evidence; the score itself is never generated.
                   </p>
                 </div>
               </div>
