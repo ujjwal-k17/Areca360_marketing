@@ -41,6 +41,12 @@ export const metadata: Metadata = {
     siteName: "Areca 360",
     type: "website",
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "Areca 360 — AI-native operating system for steel",
+    description:
+      "One Claude layer powers its documents, its agents, and its credit decisions. Live in production at a real steel service centre.",
+  },
 };
 
 export const viewport: Viewport = {
