@@ -2,20 +2,8 @@ import SectionLabel from "./SectionLabel";
 import Reveal from "./Reveal";
 import Crosshair from "./Crosshair";
 
-const IDENTITY = [
-  "legal_name",
-  "trade_name",
-  "gstin",
-  "cin",
-  "pan",
-  "state",
-  "entity_type",
-  "registered_address",
-  "incorporation_year",
-  "sector",
-];
-
-type CatalogItem = { field: string; hint?: string };
+const IDENTITY_NOTE =
+  "The legal and trade name, the entity's registrations and identifiers, its home state and structure, registered address, age and sector — resolved and cross-checked before anything is scored.";
 
 type CatalogGroup = {
   n: string;
@@ -23,7 +11,7 @@ type CatalogGroup = {
   weight: string;
   note?: string;
   tone?: "ember";
-  items: CatalogItem[];
+  captures: string;
 };
 
 const CATALOG: CatalogGroup[] = [
@@ -32,118 +20,66 @@ const CATALOG: CatalogGroup[] = [
     title: "Hard stops",
     weight: "Any one → decline",
     tone: "ember",
-    items: [
-      { field: "gstin_status", hint: "cancelled / suspended" },
-      { field: "struck_off" },
-      { field: "cirp_status", hint: "insolvency admitted" },
-      { field: "disqualified_directors" },
-      { field: "wilful_defaulter" },
-      { field: "identity_mismatch", hint: "PAN ↔ GSTIN ↔ CIN" },
-      { field: "personal_insolvency", hint: "proprietor / partner" },
-    ],
+    captures:
+      "The fatal signals — a dead or suspended tax registration, a struck-off entity, admitted insolvency, disqualified or wilful-defaulter directors, an identity that won't reconcile across registries, or personal insolvency of a proprietor or partner. Any single one forces an outright decline.",
   },
   {
     n: "01",
     title: "Compliance",
     weight: "Weight 20",
-    items: [
-      { field: "gstin_status", hint: "registration alive" },
-      { field: "gstr3b_ontime_12m", hint: "12-month filing discipline" },
-      { field: "filings_ontime", hint: "MCA annual filings" },
-      { field: "gstins_regular_pct", hint: "all GSTINs under the PAN" },
-    ],
+    captures:
+      "Whether the tax registration is alive and filings arrive on time — return discipline over the trailing year, statutory annual filings, and consistency across every registration held under the same PAN.",
   },
   {
     n: "02",
     title: "Financial",
     weight: "Weight 20",
-    items: [
-      { field: "paid_up_capital_lakh", hint: "capital cushion" },
-      { field: "open_charges", hint: "debt load" },
-      { field: "revenue_trend" },
-      { field: "einvoice_enabled" },
-      { field: "monthly_turnover_proxy_lakh" },
-      { field: "turnover_slab" },
-      { field: "leverage_ratio", hint: "computed spread" },
-      { field: "interest_coverage", hint: "computed spread" },
-      { field: "payables_days", hint: "computed spread" },
-    ],
+    captures:
+      "Capital cushion and debt load, the scale of turnover and which way it is trending, and health ratios computed off the filings — leverage, interest coverage and how far payables are stretched.",
   },
   {
     n: "03",
     title: "Legal",
     weight: "Weight 25",
-    items: [
-      { field: "active_cases", hint: "litigation load" },
-      { field: "s138_cases", hint: "cheque bounce — weighted heaviest" },
-      { field: "ibc_s9_petitions", hint: "creditors filing insolvency" },
-      { field: "complaints_against", hint: "MSME Samadhaan" },
-    ],
+    captures:
+      "Litigation exposure — the active case load, cheque-bounce actions weighted heaviest, insolvency petitions filed by creditors, and formal payment complaints raised against the entity.",
   },
   {
     n: "04",
     title: "Promoter / Ownership",
     weight: "Weight 15",
-    items: [
-      { field: "adverse_media_promoter" },
-      { field: "max_other_directorships", hint: "shell / attention risk" },
-      { field: "disqualified_directors" },
-      { field: "wilful_defaulter" },
-    ],
+    captures:
+      "Signals on the people behind the entity — adverse media on promoters, directors stretched across too many companies, and any disqualification or wilful-default history.",
   },
   {
     n: "05",
     title: "Reputation",
     weight: "Weight 10",
-    items: [
-      { field: "rating", hint: "market sentiment" },
-      { field: "review_count" },
-      { field: "payment_complaint_themes", hint: "“doesn't pay vendors”" },
-      { field: "media_hits", hint: "adverse company press" },
-      { field: "address_verified" },
-    ],
+    captures:
+      "Market-facing sentiment — ratings and the volume of reviews, recurring themes of not paying vendors, adverse press, and whether the trading address actually checks out.",
   },
   {
     n: "06",
     title: "Stability",
     weight: "Weight 10",
-    items: [
-      { field: "vintage_years", hint: "survival record" },
-      { field: "entity_type", hint: "structure risk" },
-      { field: "website_live" },
-      { field: "linkedin_active" },
-      { field: "marketplace_listed" },
-      { field: "udyam_registered", hint: "+ turnover band" },
-      { field: "epfo_headcount_trend" },
-    ],
+    captures:
+      "How durable the business looks — years in operation, the entity structure, a real web and social presence, a marketplace footprint, and the direction of its workforce.",
   },
   {
     n: "07",
     title: "Payments",
     weight: "Weight 15 · gated",
     note: "Joins the composite only when real payment evidence exists — absence of data never reads as a negative signal.",
-    items: [
-      { field: "trade_ref_days_beyond_terms", hint: "how late they actually pay" },
-      { field: "trade_ref_would_supply_again", hint: "supplier's verdict" },
-      { field: "msme1_dues_over45d", hint: "self-declared unpaid MSMEs" },
-      { field: "msmed_interest_disclosed", hint: "auditor-confirmed late payment" },
-    ],
+    captures:
+      "How the buyer actually pays — days beyond terms reported by trade references, whether those suppliers would deal with them again, and self-declared or auditor-confirmed dues owed to smaller vendors.",
   },
   {
     n: "+",
     title: "Evidence-only",
     weight: "Red flags + confidence",
     note: "Drive red flags and confidence today; folding them into pillar math is a queued decision.",
-    items: [
-      { field: "caro_default_remark" },
-      { field: "auditor_resignation" },
-      { field: "group_company_distress" },
-      { field: "epfo_filing_regular" },
-      { field: "epfo_headcount_trend" },
-      { field: "credit_rating" },
-      { field: "rating_inc_flag", hint: "Issuer Not Cooperating" },
-      { field: "sanctions_hit", hint: "UN / OFAC list match" },
-    ],
+    captures:
+      "Auditor and going-concern signals, distress in group companies, provident-fund regularity, external credit ratings and cooperation flags, and sanctions screening.",
   },
 ];
 
@@ -309,19 +245,12 @@ export default function CreditSenseDeep() {
         {/* Identity strip — resolved, not scored. */}
         <Reveal delay={0.1}>
           <div className="mt-6 border border-hairline bg-card px-5 py-4">
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-              <span className="microlabel text-ink">
-                Identity · resolved first, not scored
-              </span>
-              {IDENTITY.map((fld) => (
-                <span
-                  key={fld}
-                  className="font-mono text-[0.6875rem] tracking-wide text-steel"
-                >
-                  {fld}
-                </span>
-              ))}
-            </div>
+            <p className="microlabel text-ink">
+              Identity · resolved first, not scored
+            </p>
+            <p className="mt-2 font-body text-sm leading-relaxed text-ink/70">
+              {IDENTITY_NOTE}
+            </p>
           </div>
         </Reveal>
 
@@ -356,19 +285,9 @@ export default function CreditSenseDeep() {
                     {g.weight}
                   </span>
                 </div>
-                <ul className="mt-4 space-y-1.5">
-                  {g.items.map((it) => (
-                    <li
-                      key={it.field + (it.hint ?? "")}
-                      className="font-mono text-[0.6875rem] leading-relaxed tracking-wide"
-                    >
-                      <span className="text-ink">{it.field}</span>
-                      {it.hint && (
-                        <span className="text-steel"> · {it.hint}</span>
-                      )}
-                    </li>
-                  ))}
-                </ul>
+                <p className="mt-4 font-body text-sm leading-relaxed text-ink/70">
+                  {g.captures}
+                </p>
                 {g.note && (
                   <p className="mt-3 border-t border-hairline pt-2.5 font-mono text-[0.5625rem] leading-relaxed tracking-wide text-steel">
                     {g.note}

@@ -3,7 +3,7 @@ import Crosshair from "./Crosshair";
 
 const CREDITS = [
   "Ujjwal Kejriwal",
-  "Areca Steel",
+  "Areca 360",
   "CreditSense",
 ];
 

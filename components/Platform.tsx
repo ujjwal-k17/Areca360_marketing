@@ -45,7 +45,7 @@ export default function Platform() {
     <section id="platform" className="scroll-mt-14 border-t border-hairline">
       <div className="shell py-16 md:py-24">
         <Reveal>
-          <SectionLabel index="08">The platform</SectionLabel>
+          <SectionLabel index="06">The platform</SectionLabel>
         </Reveal>
         <Reveal delay={0.05}>
           <h2 className="mt-5 max-w-4xl font-display text-4xl font-bold uppercase leading-[0.9] tracking-tight text-ink md:text-6xl">

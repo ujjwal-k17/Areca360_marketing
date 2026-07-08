@@ -5,7 +5,6 @@ const NAV = [
   { label: "Areca 360", href: "#areca360" },
   { label: "CreditSense", href: "#creditsense" },
   { label: "Proof", href: "#proof" },
-  { label: "Demo", href: "#demo" },
   { label: "Platform", href: "#platform" },
 ];
 
