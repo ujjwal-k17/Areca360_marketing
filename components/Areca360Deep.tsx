@@ -26,11 +26,10 @@ const BUILDS: Build[] = [
     flagship: true,
     body: (
       <>
-        Unstructured mill PDFs become clean, structured, reconciled data — no
-        human keying. Supplier emails auto-sync from Gmail; every invoice,
-        credit/debit note and mill test certificate is parsed by Claude into
-        typed rows in the database. The industry&apos;s paper problem, turned
-        into a data asset.
+        Unstructured mill PDFs become clean, reconciled data with no human
+        keying. Supplier emails auto-sync from Gmail; Claude parses every
+        invoice, credit/debit note and mill test certificate into typed rows.
+        The industry&apos;s paper problem, turned into a data asset.
       </>
     ),
     tag: "Gmail → Claude → typed rows",
@@ -40,12 +39,9 @@ const BUILDS: Build[] = [
     title: "Two-tier model routing",
     body: (
       <>
-        A multi-stage pipeline, not a single prompt. Claude Haiku 4.5
-        pre-classifies every document — cheap and fast. Extraction then routes
-        by type, escalating to Claude Sonnet 4.6 for the hard ones:
-        credit/debit notes running past 100 line items. Two models, matched to
-        cost versus difficulty — not &ldquo;send everything to the biggest
-        model.&rdquo;
+        Haiku 4.5 pre-classifies every document; extraction routes by type and
+        escalates to Sonnet 4.6 for the hard cases — credit/debit notes past 100
+        line items. Two models matched to cost versus difficulty.
       </>
     ),
     tag: "Haiku 4.5 · Sonnet 4.6",
@@ -55,67 +51,62 @@ const BUILDS: Build[] = [
     title: "Domain rules + arithmetic self-verification",
     body: (
       <>
-        The parser encodes steel-document rules — read{" "}
-        <Code>Quantity-TO</Code> tonnes, not <Code>Quantity-NO</Code> piece
-        counts; check column order; normalise formats — then reconciles
-        Claude&apos;s output against a hard identity:{" "}
-        <Code>qty × rate = taxable value</Code>. Extraction errors are caught
-        and classified — misread field, dropped line, or missing document. AI
-        plus deterministic guardrails, so the numbers are trustworthy rather
-        than &ldquo;whatever the model said.&rdquo;
+        The parser encodes steel-document rules — <Code>Quantity-TO</Code>{" "}
+        tonnes, not <Code>Quantity-NO</Code> piece counts; column order; format
+        normalisation — then reconciles output against{" "}
+        <Code>qty × rate = taxable value</Code>. Errors are caught and
+        classified. Numbers you can post to books, not &ldquo;whatever the model
+        said.&rdquo;
       </>
     ),
     tag: "AI + guardrails",
   },
   {
     n: "04",
-    title: "Agent-native — the ERP is callable by AI assistants",
+    title: "Production-grade AI-ops discipline",
     body: (
       <>
-        An OAuth-protected MCP server exposes live business tools —{" "}
+        The AI runs on a schedule, at scale, with failure modes handled:
+        per-document attempt caps against runaway token spend, arithmetic
+        reconciliation for accuracy, model routing for cost, queue-and-retry for
+        resilience, secrets vaulted not hardcoded. Claude as dependable
+        infrastructure.
+      </>
+    ),
+    tag: "Capped · reconciled · retried",
+  },
+  {
+    n: "05",
+    title: "Agent-native — an ERP callable by AI",
+    body: (
+      <>
+        An OAuth-protected MCP server exposes live tools —{" "}
         <Code>inventory_summary</Code>, <Code>list_open_orders</Code> — so
-        external AI agents (Claude, ChatGPT) query the actual business as the
-        signed-in user, under row-level security. The ERP isn&apos;t just
-        AI-assisted; it&apos;s an AI-queryable data source, positioned for the
+        external agents query the actual business as the signed-in user, under
+        row-level security. Not AI-assisted; AI-queryable. Positioned for the
         agentic shift.
       </>
     ),
     tag: "MCP · OAuth · RLS",
   },
   {
-    n: "05",
+    n: "06",
     title: "In-app conversational AI",
     body: (
       <>
-        An inventory-chat function brings natural-language Q&amp;A directly
-        onto live inventory data — ask about stock, grades and ageing the way
-        you&apos;d ask a colleague.
+        Natural-language Q&amp;A directly on live inventory — stock, grades,
+        ageing — the way you&apos;d ask a colleague.
       </>
     ),
     tag: "Inventory chat",
-  },
-  {
-    n: "06",
-    title: "Production-grade AI-ops discipline",
-    body: (
-      <>
-        What separates this from a demo: the AI runs on a schedule, at scale,
-        with the failure modes actually handled — per-document attempt caps
-        against runaway token spend, arithmetic reconciliation for accuracy,
-        model routing for cost, and queue-and-retry design for resilience. AI
-        used as dependable infrastructure.
-      </>
-    ),
-    tag: "Capped · reconciled · retried",
   },
   {
     n: "07",
     title: "AI-built and AI-maintained",
     body: (
       <>
-        The application itself is majorly built with Claude Code — engineered,
-        debugged and extended by Claude. The loop that builds the product and
-        the loop that operates it are both AI-driven, end to end.
+        The application is majorly built with Claude Code — engineered, debugged
+        and extended by Claude. Build loop and operate loop, both AI-driven.
       </>
     ),
     tag: "Claude Code",
@@ -131,13 +122,14 @@ export default function Areca360Deep() {
         </Reveal>
         <Reveal delay={0.05}>
           <h2 className="mt-5 max-w-3xl font-display text-4xl font-bold uppercase leading-[0.9] tracking-tight text-ink md:text-6xl">
-            Seven AI builds inside <span className="text-indigo">the ERP</span>
+            Seven engineered AI systems,{" "}
+            <span className="text-indigo">each doing a real job</span>
           </h2>
         </Reveal>
         <Reveal delay={0.08}>
           <p className="mt-4 max-w-xl font-body text-base leading-relaxed text-ink/70">
-            Not a wrapper around one prompt — seven engineered AI systems, each
-            doing a real job inside a running steel service centre.
+            Not a wrapper around one prompt. Seven systems running inside a
+            working steel service centre.
           </p>
         </Reveal>
 

@@ -6,7 +6,7 @@ import Crosshair from "./Crosshair";
  */
 export default function SectionLabel({
   index,
-  total = "06",
+  total = "08",
   children,
   tone = "steel",
 }: {

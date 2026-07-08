@@ -30,6 +30,8 @@ const BUILT = [
   { k: "Engineered with", v: "Claude Code" },
   { k: "Models in production", v: "Haiku 4.5 · Sonnet 4.6" },
   { k: "Agent surface", v: "MCP · OAuth · RLS" },
+  { k: "ERP stack", v: "React · Supabase · edge functions · Tally sync" },
+  { k: "Credit stack", v: "Next.js · FastAPI · Postgres · deterministic scorer" },
 ];
 
 function toneClasses(tone: "ink" | "ember" | "indigo") {
@@ -43,7 +45,7 @@ export default function Platform() {
     <section id="platform" className="scroll-mt-14 border-t border-hairline">
       <div className="shell py-16 md:py-24">
         <Reveal>
-          <SectionLabel index="06">The platform</SectionLabel>
+          <SectionLabel index="08">The platform</SectionLabel>
         </Reveal>
         <Reveal delay={0.05}>
           <h2 className="mt-5 max-w-4xl font-display text-4xl font-bold uppercase leading-[0.9] tracking-tight text-ink md:text-6xl">
@@ -88,6 +90,22 @@ export default function Platform() {
           ))}
         </div>
 
+        {/* Why steel, why India, why now — the market frame. */}
+        <Reveal delay={0.1}>
+          <div className="mt-12 border-l-2 border-indigo pl-5 md:pl-6">
+            <p className="microlabel text-ink">Why steel, why India, why now</p>
+            <p className="mt-3 max-w-3xl font-body text-base leading-relaxed text-ink/80 md:text-lg">
+              India&apos;s steel flows through thousands of MSME service centres
+              and traders that still run on paper, phone calls and courage —
+              trade credit is extended on reputation and a prayer. Areca 360 was
+              built inside one of these businesses, by its operator, which is
+              exactly why it fits. The document brain removes the paper; the
+              credit brain prices the risk the paper was hiding. One proven
+              single-tenant deployment is the wedge; the platform is the play.
+            </p>
+          </div>
+        </Reveal>
+
         {/* How-it's-built panel. */}
         <Reveal delay={0.1}>
           <div className="mt-12 border border-navy bg-navy text-paper">
@@ -97,18 +115,13 @@ export default function Platform() {
                 How it&apos;s built
               </p>
             </div>
-            <dl className="grid grid-cols-1 sm:grid-cols-3">
-              {BUILT.map((m, i) => (
-                <div
-                  key={m.k}
-                  className={`px-5 py-5 ${
-                    i !== 0 ? "border-t border-white/10 sm:border-l sm:border-t-0" : ""
-                  }`}
-                >
+            <dl className="grid grid-cols-1 gap-px bg-white/10 sm:grid-cols-2 lg:grid-cols-3">
+              {BUILT.map((m) => (
+                <div key={m.k} className="bg-navy px-5 py-5">
                   <dt className="font-mono text-[0.625rem] uppercase tracking-micro text-white/45">
                     {m.k}
                   </dt>
-                  <dd className="mt-2 font-mono text-xl tabular-nums text-paper">
+                  <dd className="mt-2 font-mono text-base leading-snug text-paper md:text-lg">
                     {m.v}
                   </dd>
                 </div>

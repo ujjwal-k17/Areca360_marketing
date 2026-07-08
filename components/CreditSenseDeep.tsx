@@ -219,6 +219,18 @@ export default function CreditSenseDeep() {
                     explainable and defensible.
                   </p>
                 </div>
+                <div>
+                  <h4 className="font-body text-base font-semibold text-ink">
+                    Regression-pinned personas
+                  </h4>
+                  <p className="mt-1.5 font-body text-sm leading-relaxed text-ink/70">
+                    Five synthetic companies — from a clean A to a hard-stop
+                    insolvency — form a permanent regression suite. Every code
+                    change must reproduce their grades exactly; drift on any
+                    persona fails the build. The scoring engine is tested like
+                    flight software, not tuned like a demo.
+                  </p>
+                </div>
               </div>
             </div>
           </Reveal>
@@ -260,6 +272,19 @@ export default function CreditSenseDeep() {
                     Every weight, grade band and limit factor is configuration
                     — each tenant encodes its own credit policy, and changes
                     apply only to future assessments.
+                  </p>
+                </div>
+                <div>
+                  <h4 className="font-body text-base font-semibold text-ink">
+                    Claude reads the open web, deterministically checked
+                  </h4>
+                  <p className="mt-1.5 font-body text-sm leading-relaxed text-ink/70">
+                    Adverse media, agency ratings, insolvency mentions, sanctions
+                    screening — Claude Haiku turns messy indexed-web results into
+                    structured findings with name-match filtering, under a strict
+                    null-plus-reason discipline: if it isn&apos;t in the source,
+                    it returns nothing. Extraction is Claude&apos;s job; judgment
+                    never is.
                   </p>
                 </div>
               </div>

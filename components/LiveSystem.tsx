@@ -8,7 +8,7 @@ export default function LiveSystem() {
     <section className="border-t border-navy bg-navy text-paper">
       <div className="shell py-16 md:py-24">
         <Reveal>
-          <SectionLabel index="05" tone="light">
+          <SectionLabel index="07" tone="light">
             The live system
           </SectionLabel>
         </Reveal>
@@ -18,7 +18,7 @@ export default function LiveSystem() {
           </h2>
         </Reveal>
 
-        <div className="mt-10 grid gap-px overflow-hidden rounded-sm border border-white/15 bg-white/15 md:grid-cols-3">
+        <div className="mt-10 grid gap-px overflow-hidden rounded-sm border border-white/15 bg-white/15 sm:grid-cols-2 lg:grid-cols-4">
           {/* Tile 1 — inventory */}
           <Reveal className="bg-navy" delay={0.1}>
             <div className="flex h-full flex-col p-6">
@@ -85,6 +85,35 @@ export default function LiveSystem() {
                 <span className="inline-flex items-center gap-2 border border-white/20 px-2.5 py-1 font-mono text-[0.5625rem] uppercase tracking-micro text-white/70">
                   weighed · logged · traced
                 </span>
+              </div>
+            </div>
+          </Reveal>
+
+          {/* Tile 4 — edge functions */}
+          <Reveal className="bg-navy" delay={0.25}>
+            <div className="flex h-full flex-col p-6">
+              <p className="font-mono text-[0.625rem] uppercase tracking-micro text-white/45">
+                Edge functions
+              </p>
+              <p className="mt-4 font-display text-5xl font-bold leading-none text-paper">
+                26
+                <span className="ml-2 align-middle font-mono text-sm font-normal text-white/50">
+                  deployed
+                </span>
+              </p>
+              <p className="mt-4 font-body text-sm leading-relaxed text-white/70">
+                Deployed functions run the pipeline — sync, parse, verify, serve
+                — on schedules, unattended.
+              </p>
+              <div className="mt-4 flex flex-wrap gap-1.5">
+                {["cron", "vault", "RLS"].map((s) => (
+                  <span
+                    key={s}
+                    className="inline-flex items-center gap-1.5 border border-white/20 px-2 py-1 font-mono text-[0.5625rem] uppercase tracking-micro text-white/70"
+                  >
+                    {s}
+                  </span>
+                ))}
               </div>
             </div>
           </Reveal>

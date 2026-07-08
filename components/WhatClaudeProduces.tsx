@@ -237,6 +237,12 @@ export default function WhatClaudeProduces() {
             can just ask.
           </p>
         </Reveal>
+        <Reveal delay={0.1}>
+          <p className="mt-4 max-w-xl font-body text-base font-medium leading-relaxed text-ink">
+            Screenshots can be staged; arithmetic cannot. Every artefact below is
+            the system checking itself in public.
+          </p>
+        </Reveal>
 
         <div className="mt-10 grid gap-5 lg:grid-cols-3">
           <Reveal delay={0.1}>

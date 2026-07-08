@@ -2,10 +2,10 @@ import CoilRing from "./CoilRing";
 import Reveal from "./Reveal";
 
 const SPEC = [
-  { k: "Status", v: "Live · single-tenant" },
-  { k: "Stack", v: "React · Supabase · Claude" },
-  { k: "AI surfaces", v: "Gmail · parse · MCP · credit" },
-  { k: "Record", v: "verified" },
+  { k: "Status", v: "Live · single-tenant · daily use" },
+  { k: "Stack", v: "React · Supabase · FastAPI · Claude" },
+  { k: "Claude surfaces", v: "Parse · MCP · Chat · Extraction · Claude Code" },
+  { k: "Record", v: "Verified — every figure traceable" },
 ];
 
 export default function Hero() {
@@ -32,7 +32,7 @@ export default function Hero() {
               </span>
             </span>
             <span className="font-mono text-[0.6875rem] tracking-wide text-steel">
-              a real steel service centre, today
+              running a real steel service centre — today, every day
             </span>
           </div>
         </Reveal>
@@ -48,9 +48,11 @@ export default function Hero() {
         <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:items-end">
           <Reveal delay={0.1}>
             <p className="max-w-2xl font-body text-lg leading-relaxed text-ink/85 md:text-xl">
-              An AI-native operating system for steel trading &amp; processing —
-              one <span className="font-medium text-ink">Claude</span> layer
-              powers its documents, its agents, and its credit decisions.
+              A real steel business runs on{" "}
+              <span className="font-medium text-ink">Claude</span>. Not a demo,
+              not a pilot — the operating system of a working service centre,
+              where one Claude layer reads the documents, answers the questions,
+              and will soon price the credit.
             </p>
           </Reveal>
 
