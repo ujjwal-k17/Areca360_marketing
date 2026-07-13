@@ -48,10 +48,11 @@ export default function Hero() {
         <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] lg:items-end">
           <Reveal delay={0.1}>
             <p className="max-w-2xl font-body text-lg leading-relaxed text-ink/85 md:text-xl">
-              A real steel business runs on{" "}
+              A <span className="font-medium text-ink">₹250 Cr+</span> steel
+              service centre runs on{" "}
               <span className="font-medium text-ink">Claude</span>. Not a demo,
-              not a pilot — the operating system of a working service centre. One
-              Claude layer reads the documents, answers the team&apos;s
+              not a pilot — the operating system of a working business at scale.
+              One Claude layer reads the documents, answers the team&apos;s
               questions, and will soon price the credit. It has run every day,
               unattended, in production.
             </p>
