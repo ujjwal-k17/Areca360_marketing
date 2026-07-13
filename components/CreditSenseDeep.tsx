@@ -9,10 +9,10 @@ const INTRO =
   "CreditSense reads the counterparties flowing through the business and underwrites the credit they ask for. It is part of Areca 360, engineered as its own system so the engine could be built deep — integration is in progress.";
 
 const HOW_IT_HELPS =
-  "It turns “extend credit on reputation” into a graded, defensible verdict — a letter grade (A–E), a suggested limit, a confidence level, and a fully sourced evidence trail — and re-runs on a schedule to raise an alert the moment a buyer's grade drops.";
+  "It turns “extend credit on reputation” into a graded, defensible call — a letter grade (A–E), a suggested limit, a confidence level, and the green and red flags behind it, each one sourced and timestamped. Something the decision-maker can act on or overrule with full context, never a number to take on faith. It re-runs on a schedule to raise an alert the moment a buyer's grade drops.";
 
 const WHY =
-  "MSME steel credit is extended blind. CreditSense makes the same decision explainable, entity-aware (a partnership isn't docked for lacking a company-only filing), tunable per tenant, and — because Claude does the reading — fast enough to run on every counterparty, not just the worried ones.";
+  "MSME steel credit is extended blind. CreditSense makes the same call explainable, entity-aware (a partnership isn't docked for lacking a company-only filing), and tunable per tenant — and because Claude does the reading, fast enough to grade every counterparty, not just the worried ones. The operator still makes the credit call; now they make it with the flags in front of them instead of a hunch.";
 
 type Labour = { lead: string; rest: string };
 
@@ -22,12 +22,16 @@ const DIVISION: Labour[] = [
     rest: "Claude Haiku turns messy web and registry results into clean structured findings — adverse media, agency ratings, insolvency mentions, sanctions hits — with name-match filtering, under a strict rule: if it isn't in the source, it returns nothing.",
   },
   {
-    lead: "A deterministic engine decides.",
-    rest: "No LLM in the scoring path — a fixed, published rubric of seven weighted pillars where every verdict traces to its inputs. Never a black box.",
+    lead: "A deterministic engine grades.",
+    rest: "No LLM in the scoring path — a fixed, published rubric of seven weighted pillars where every grade traces to its inputs. Never a black box.",
   },
   {
     lead: "Two hard safeguards.",
     rest: "Fatal signals (dead GST, admitted insolvency, a sanctions hit) force an outright decline — they can't be averaged away. And missing data is labelled “Not available,” never estimated; below a confidence threshold the engine withholds a verdict rather than guess.",
+  },
+  {
+    lead: "The operator decides.",
+    rest: "Every grade ships with the green and red flags behind it, sourced and timestamped — so the call can be trusted, audited, or overruled with full context. The engine informs the decision; it never takes it out of your hands.",
   },
 ];
 
