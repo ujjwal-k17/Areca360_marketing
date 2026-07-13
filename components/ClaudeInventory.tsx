@@ -12,6 +12,18 @@ type Tile = {
 const TILES: Tile[] = [
   {
     n: "01",
+    tag: "Builder",
+    title: "Claude as the builder",
+    body: (
+      <>
+        The entire platform — ERP and credit engine — is engineered, debugged
+        and extended with Claude Code. The loop that builds the product and the
+        loop that operates it are both Claude.
+      </>
+    ),
+  },
+  {
+    n: "02",
     tag: "Runtime",
     title: "Claude in the runtime",
     body: (
@@ -23,7 +35,7 @@ const TILES: Tile[] = [
     ),
   },
   {
-    n: "02",
+    n: "03",
     tag: "Routing",
     title: "Two-tier model routing",
     body: (
@@ -35,7 +47,7 @@ const TILES: Tile[] = [
     ),
   },
   {
-    n: "03",
+    n: "04",
     tag: "Guardrails",
     title: "Claude behind guardrails",
     body: (
@@ -47,25 +59,15 @@ const TILES: Tile[] = [
     ),
   },
   {
-    n: "04",
-    tag: "Agent surface",
-    title: "Claude as the agent surface",
-    body: (
-      <>
-        Any MCP client queries the live business itself — stock, ageing, open
-        orders — as the signed-in user, under row-level security.
-      </>
-    ),
-  },
-  {
     n: "05",
-    tag: "Builder",
-    title: "Claude as the builder",
+    tag: "Agent surface (internal)",
+    title: "Claude as the team's interface",
     body: (
       <>
-        The entire platform — ERP and credit engine — is engineered, debugged
-        and extended with Claude Code. The loop that builds the product and the
-        loop that operates it are both Claude.
+        Anyone on the team asks the live business in plain language — stock,
+        ageing, open orders — instead of digging through screens or pinging the
+        back office. Answered over MCP as the signed-in user, under row-level
+        security.
       </>
     ),
   },
@@ -91,10 +93,10 @@ export default function ClaudeInventory() {
         <Reveal delay={0.05}>
           <p className="mt-5 max-w-3xl font-body text-base leading-relaxed text-ink/80 md:text-lg">
             Claude is not a feature bolted on — it is the{" "}
-            <span className="font-medium text-ink">intelligence layer</span>, the{" "}
-            <span className="font-medium text-ink">build tool</span>, and the{" "}
-            <span className="font-medium text-ink">agent surface</span>. Five
-            distinct, engineered uses:
+            <span className="font-medium text-ink">build tool</span>, the{" "}
+            <span className="font-medium text-ink">intelligence layer</span>, and
+            the <span className="font-medium text-ink">agent surface</span> into
+            the business. Five distinct, engineered uses:
           </p>
         </Reveal>
 

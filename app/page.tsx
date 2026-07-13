@@ -1,9 +1,11 @@
 import TopBar from "@/components/TopBar";
 import Hero from "@/components/Hero";
+import TheProblem from "@/components/TheProblem";
+import WhatChanges from "@/components/WhatChanges";
 import ClaudeInventory from "@/components/ClaudeInventory";
 import ClaudeLayer from "@/components/ClaudeLayer";
-import Areca360Deep from "@/components/Areca360Deep";
 import CreditSenseDeep from "@/components/CreditSenseDeep";
+import BuildLessons from "@/components/BuildLessons";
 import WhatClaudeProduces from "@/components/WhatClaudeProduces";
 import LiveSystem from "@/components/LiveSystem";
 import Platform from "@/components/Platform";
@@ -15,10 +17,12 @@ export default function Page() {
       <TopBar />
       <main>
         <Hero />
+        <TheProblem />
+        <WhatChanges />
         <ClaudeInventory />
         <ClaudeLayer />
-        <Areca360Deep />
         <CreditSenseDeep />
+        <BuildLessons />
         <WhatClaudeProduces />
         <LiveSystem />
         <Platform />

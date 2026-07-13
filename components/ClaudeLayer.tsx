@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import SectionLabel from "./SectionLabel";
 import Reveal from "./Reveal";
 import Crosshair from "./Crosshair";
@@ -11,46 +12,18 @@ type Capability = {
 const DOC_BRAIN: Capability[] = [
   {
     title: "Email auto-triage",
-    body: "Gmail fetch pulls invoices, CN/DN and MTCs the moment they land, then sorts them by document type before a human looks.",
+    body: "Gmail pulls invoices, CN/DN and MTCs the moment they land, sorted by type before a human looks.",
     tag: "Gmail",
   },
   {
-    title: "Document parsing",
-    body: "Every PDF becomes structured, sourced line items — each figure traceable back to the page and box it was read from.",
+    title: "Parse & self-check",
+    body: "Every PDF becomes sourced line items; qty × rate is re-derived and errors are typed, not just flagged.",
     tag: "PDF → data",
   },
   {
-    title: "Self-check & classify",
-    body: "Qty × rate is re-derived and errors are typed: misread field, missing line, or missing document — not just flagged.",
-    tag: "Verified",
-  },
-  {
     title: "Agent-native",
-    body: "The live business is queryable in natural language over MCP — ask it about stock, ageing or dispatches directly.",
+    body: "The live business is queryable in natural language over MCP.",
     tag: "MCP",
-  },
-];
-
-const CREDIT_BRAIN: Capability[] = [
-  {
-    title: "Seven-pillar deterministic score",
-    body: "Compliance, financials, legal, promoter, reputation, stability, payment behaviour — a fixed, published rubric where every verdict is traceable to its inputs. Never a black box.",
-    tag: "7 pillars",
-  },
-  {
-    title: "Hard-stop overrides",
-    body: "Cancelled GST, admitted insolvency, a sanctions hit — fatal signals force a decline outright. A deal-breaker can never be averaged out by an otherwise-healthy score.",
-    tag: "Fail-safe",
-  },
-  {
-    title: "Confidence-gated honesty",
-    body: "Missing data is labelled “Not available”, never estimated to look complete. Confidence ships beside the grade — below threshold, the engine withholds a verdict rather than guess.",
-    tag: "Honest mode",
-  },
-  {
-    title: "Entity-aware & tunable",
-    body: "A company, LLP, partnership or proprietorship is judged on the rubric that applies to it — and every weight, grade band and limit factor is per-tenant credit policy.",
-    tag: "Per-tenant",
   },
 ];
 
@@ -80,13 +53,15 @@ function BrainPanel({
   statusTone,
   caps,
   columns,
+  teaser,
 }: {
   eyebrow: string;
   title: string;
   status: string;
   statusTone: "green" | "ember";
-  caps: Capability[];
-  columns: string;
+  caps?: Capability[];
+  columns?: string;
+  teaser?: ReactNode;
 }) {
   const statusColor =
     statusTone === "green"
@@ -107,11 +82,15 @@ function BrainPanel({
           {status}
         </span>
       </div>
-      <div className={`mt-5 grid flex-1 gap-3 ${columns}`}>
-        {caps.map((cap) => (
-          <CapabilityCard key={cap.title} cap={cap} />
-        ))}
-      </div>
+      {teaser ? (
+        <div className="mt-5 flex flex-1 flex-col">{teaser}</div>
+      ) : (
+        <div className={`mt-5 grid flex-1 gap-3 ${columns}`}>
+          {caps?.map((cap) => (
+            <CapabilityCard key={cap.title} cap={cap} />
+          ))}
+        </div>
+      )}
     </div>
   );
 }
@@ -173,8 +152,23 @@ export default function ClaudeLayer() {
               title="Credit brain"
               status="Integrating"
               statusTone="ember"
-              caps={CREDIT_BRAIN}
-              columns="sm:grid-cols-2"
+              teaser={
+                <div className="flex h-full flex-col border border-hairline bg-card p-6">
+                  <p className="font-body text-base leading-relaxed text-ink/75">
+                    Reads the counterparties flowing through the business and
+                    underwrites the credit they ask for — a graded, sourced
+                    verdict in place of a guess. Engineered as its own system;
+                    the number is deterministic, never an LLM.
+                  </p>
+                  <a
+                    href="#creditsense"
+                    className="mt-auto inline-flex w-fit items-center gap-1.5 pt-6 font-mono text-[0.6875rem] uppercase tracking-micro text-ink underline decoration-hairline underline-offset-4 transition-colors hover:text-indigo"
+                  >
+                    Inside CreditSense
+                    <span aria-hidden="true">→</span>
+                  </a>
+                </div>
+              }
             />
           </Reveal>
         </div>

@@ -223,7 +223,7 @@ export default function WhatClaudeProduces() {
     <section id="proof" className="scroll-mt-14 border-t border-hairline bg-paper">
       <div className="shell py-16 md:py-24">
         <Reveal>
-          <SectionLabel index="04">What Claude produces</SectionLabel>
+          <SectionLabel index="03">What Claude produces</SectionLabel>
         </Reveal>
         <Reveal delay={0.05}>
           <h2 className="mt-5 max-w-3xl font-display text-4xl font-bold uppercase leading-[0.9] tracking-tight text-ink md:text-6xl">

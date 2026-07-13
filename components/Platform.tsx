@@ -45,7 +45,7 @@ export default function Platform() {
     <section id="platform" className="scroll-mt-14 border-t border-hairline">
       <div className="shell py-16 md:py-24">
         <Reveal>
-          <SectionLabel index="06">The platform</SectionLabel>
+          <SectionLabel index="05">The platform</SectionLabel>
         </Reveal>
         <Reveal delay={0.05}>
           <h2 className="mt-5 max-w-4xl font-display text-4xl font-bold uppercase leading-[0.9] tracking-tight text-ink md:text-6xl">
@@ -96,12 +96,12 @@ export default function Platform() {
             <p className="microlabel text-ink">Why steel, why India, why now</p>
             <p className="mt-3 max-w-3xl font-body text-base leading-relaxed text-ink/80 md:text-lg">
               India&apos;s steel flows through thousands of MSME service centres
-              and traders that still run on paper, phone calls and courage —
-              trade credit is extended on reputation and a prayer. Areca 360 was
-              built inside one of these businesses, by its operator, which is
-              exactly why it fits. The document brain removes the paper; the
-              credit brain prices the risk the paper was hiding. One proven
-              single-tenant deployment is the wedge; the platform is the play.
+              running on ERPs that record the business but can&apos;t read the
+              documents or price the risk moving through it. Areca 360 was built
+              inside one of them, by its operator. The document brain removes the
+              paper; the credit brain prices the risk the paper was hiding. One
+              proven single-tenant deployment is the wedge; the platform is the
+              play.
             </p>
           </div>
         </Reveal>

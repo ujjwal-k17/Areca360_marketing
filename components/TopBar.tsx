@@ -2,7 +2,6 @@ import Crosshair from "./Crosshair";
 
 const NAV = [
   { label: "Layer", href: "#layer" },
-  { label: "Areca 360", href: "#areca360" },
   { label: "CreditSense", href: "#creditsense" },
   { label: "Proof", href: "#proof" },
   { label: "Platform", href: "#platform" },

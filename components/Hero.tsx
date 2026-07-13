@@ -50,9 +50,10 @@ export default function Hero() {
             <p className="max-w-2xl font-body text-lg leading-relaxed text-ink/85 md:text-xl">
               A real steel business runs on{" "}
               <span className="font-medium text-ink">Claude</span>. Not a demo,
-              not a pilot — the operating system of a working service centre,
-              where one Claude layer reads the documents, answers the questions,
-              and will soon price the credit.
+              not a pilot — the operating system of a working service centre. One
+              Claude layer reads the documents, answers the team&apos;s
+              questions, and will soon price the credit. It has run every day,
+              unattended, in production.
             </p>
           </Reveal>
 
